@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тесто и Зерно — пекарня и спешелти-кофейня в Москве</title>
+  <meta name="description" content="Свежий хлеб на закваске, ремесленная выпечка и спешелти-кофе в пекарне «Тесто и Зерно». Завтраки весь день, бронь столиков и предзаказ хлеба." />
+
+  <!-- Open Graph для красивого превью в Telegram / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Тесто и Зерно — пекарня и спешелти-кофейня" />
+  <meta property="og:description" content="Свежий хлеб на закваске, слоеные круассаны и спешелти-кофе. Завтраки весь день, удобная бронь столика и предзаказ выпечки." />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Встроенный векторный Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231F20'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF7F2' font-family='Georgia,serif' font-size='26'%3E%D0%A2%D0%97%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Lora (редакционный антиквенный) и Manrope (чистый современный гротеск) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F2ECE4',
+            sandDark: '#E6DDD0',
+            charcoal: '#231F20',
+            muted: '#5F5753',
+            terracotta: '#9C5A3C',
+            terracottaHover: '#82492F',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ==================== PREMIUM EDITORIAL MOTION CSS ==================== -->
+  <style>
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 1. Шапка: плавное появление сверху и компактное состояние при прокрутке */
+    @keyframes headerReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .site-header {
+      animation: headerReveal 600ms var(--ease-editorial) both;
+      transition: background-color 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(250, 247, 242, 0.86);
+      box-shadow: 0 8px 30px -16px rgba(35, 31, 32, 0.14);
+      border-bottom-color: rgba(230, 221, 208, 0.9);
+    }
+
+    .header-inner {
+      height: 5rem;
+      transition: height 250ms ease;
+    }
+
+    .site-header.is-scrolled .header-inner {
+      height: 4.25rem;
+    }
+
+    /* 2. Последовательное появление первого экрана (Hero) */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroImageZoom {
+      from {
+        opacity: 0.01;
+        transform: scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: heroFadeUp 700ms var(--ease-editorial) forwards;
+    }
+
+    .hero-image-anim {
+      animation: heroImageZoom 1200ms var(--ease-editorial) 120ms both;
+      will-change: transform, opacity;
+    }
+
+    /* 3. Появление секций при прокрутке (один раз через IntersectionObserver) */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 650ms ease-out,
+        transform 650ms var(--ease-editorial);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 4. Проявление фотографий через clip-path + мягкий zoom-out */
+    .image-reveal {
+      clip-path: inset(6% 0% 0% 0% round 1.5rem);
+      opacity: 0;
+      transition:
+        clip-path 850ms var(--ease-editorial),
+        opacity 700ms ease-out;
+    }
+
+    .image-reveal img {
+      transform: scale(1.06);
+      transition: transform 1050ms var(--ease-editorial);
+      will-change: transform;
+    }
+
+    .image-reveal.is-visible {
+      clip-path: inset(0% 0% 0% 0% round 1.5rem);
+      opacity: 1;
+    }
+
+    .image-reveal.is-visible img {
+      transform: scale(1);
+    }
+
+    /* 5. Карточки меню и плавное переключение категорий */
+    .menu-card {
+      transition:
+        transform 250ms var(--ease-editorial),
+        box-shadow 250ms ease,
+        background-color 250ms ease,
+        border-color 250ms ease;
+    }
+
+    .menu-card-img {
+      transition: transform 350ms var(--ease-editorial);
+    }
+
+    @media (hover: hover) {
+      .menu-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px -18px rgba(35, 31, 32, 0.22);
+        background-color: #FAF7F2;
+        border-color: rgba(230, 221, 208, 0.95);
+      }
+
+      .menu-card:hover .menu-card-img {
+        transform: scale(1.05);
+      }
+    }
+
+    .menu-panel {
+      transition: opacity 220ms ease, transform 240ms var(--ease-editorial);
+    }
+
+    .menu-panel.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    #menu-tab-indicator {
+      transition:
+        transform 280ms var(--ease-editorial),
+        width 280ms var(--ease-editorial),
+        height 280ms var(--ease-editorial),
+        opacity 200ms ease;
+    }
+
+    /* 6. Плавные модальные окна (Fade + Scale) */
+    .modal-overlay {
+      opacity: 0;
+      transition: opacity 220ms ease, backdrop-filter 220ms ease;
+    }
+
+    .modal-overlay .modal-panel {
+      opacity: 0;
+      transform: scale(0.97) translateY(6px);
+      transition:
+        opacity 240ms ease,
+        transform 260ms var(--ease-editorial);
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+    }
+
+    .modal-overlay.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* 7. Микроанимации кнопок */
+    .btn-editorial {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease;
+    }
+
+    .btn-editorial:active {
+      transform: scale(0.98);
+    }
+
+    /* Учет системной настройки уменьшения движения */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      [data-reveal],
+      .hero-stagger,
+      .image-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+
+      .image-reveal img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header id="site-header" class="site-header sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sandDark/70">
+    <div class="header-inner max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#" class="group flex flex-col shrink-0">
+        <span class="font-serif text-2xl font-medium tracking-tight text-charcoal whitespace-nowrap">Тесто и Зерно</span>
+        <span class="text-[11px] uppercase tracking-[0.18em] text-muted -mt-1 whitespace-nowrap">пекарня и кофе</span>
+      </a>
+
+      <!-- Навигация (Десктоп) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#menu" class="whitespace-nowrap hover:text-charcoal transition-colors">Меню</a>
+        <a href="#about" class="whitespace-nowrap hover:text-charcoal transition-colors">О пекарне</a>
+        <a href="#gallery" class="whitespace-nowrap hover:text-charcoal transition-colors">Атмосфера</a>
+        <a href="#faq" class="whitespace-nowrap hover:text-charcoal transition-colors">Вопросы</a>
+        <a href="#contacts" class="whitespace-nowrap hover:text-charcoal transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Правая часть: кнопка брони + бургер на мобильных -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="openBookingModal('table', this)"
+          class="btn-editorial hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta cursor-pointer whitespace-nowrap"
+        >
+          Забронировать стол
+        </button>
+
+        <!-- Кнопка мобильного меню с aria-expanded -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl bg-sand text-charcoal hover:bg-sandDark transition-colors cursor-pointer"
+        >
+          <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sandDark px-4 pt-3 pb-6 space-y-2">
+      <a href="#menu" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-charcoal border-b border-sandDark/50">Меню</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-charcoal border-b border-sandDark/50">О пекарне</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-charcoal border-b border-sandDark/50">Атмосфера</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-charcoal border-b border-sandDark/50">Вопросы</a>
+      <a href="#contacts" onclick="toggleMobileMenu()" class="block py-2.5 text-base font-medium text-charcoal">Контакты</a>
+      <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openBookingModal('table', this);"
+          class="btn-editorial w-full py-3 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta cursor-pointer"
+        >
+          Забронировать стол
+        </button>
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openBookingModal('preorder', this);"
+          class="btn-editorial w-full py-3 rounded-full bg-sand text-charcoal text-sm font-medium hover:bg-sandDark cursor-pointer"
+        >
+          Предзаказ хлеба
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Левая колонка: текст с последовательным появлением -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Динамический бейдж статуса работы (вычисляется по времени Москвы) -->
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sand text-xs sm:text-[13px] font-medium text-muted" style="animation-delay: 80ms;">
+              <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+              <span id="hero-hours-badge">Загружаем график на сегодня…</span>
+            </div>
+
+            <h1 class="hero-stagger font-serif text-4xl sm:text-5xl lg:text-[52px] font-normal leading-[1.12] tracking-tight text-charcoal" style="animation-delay: 140ms;">
+              Свежий хлеб на закваске и спешелти-кофе с раннего утра
+            </h1>
+
+            <p class="hero-stagger text-base sm:text-lg text-muted leading-relaxed max-w-xl" style="animation-delay: 290ms;">
+              Печем тартин, бриошь и слоеные круассаны прямо в пекарне каждое утро. Готовим завтраки весь день, наливаем фильтр и классику с собой или за большим общим столом.
+            </p>
+
+            <div class="hero-stagger pt-2 flex flex-wrap items-center gap-3" style="animation-delay: 440ms;">
+              <a
+                href="#menu"
+                class="group btn-editorial inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaHover"
+              >
+                <span>Смотреть меню</span>
+                <svg class="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick="openBookingModal('preorder', this)"
+                class="btn-editorial px-7 py-3.5 rounded-full bg-sand text-charcoal text-sm font-medium hover:bg-sandDark cursor-pointer"
+              >
+                Отложить хлеб
+              </button>
+            </div>
+
+            <div class="hero-stagger pt-4 border-t border-sandDark/80 flex flex-wrap gap-x-8 gap-y-2 text-xs sm:text-[13px] text-muted" style="animation-delay: 540ms;">
+              <span>ул. Малая Бронная, 14 (вход со двора)</span>
+              <span>Свежая выпечка из печи каждые 2 часа</span>
+            </div>
+          </div>
+
+          <!-- Правая колонка: фото с плавным приближением 1.04 -> 1.00 -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-sand aspect-[4/3] sm:aspect-[5/4] shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+                alt="Свежие круассаны и ремесленный хлеб на деревянном столе в пекарне Тесто и Зерно"
+                onerror="this.src='https://placehold.co/800x640/F2ECE4/231F20?text=Тесто+и+Зерно'"
+                class="hero-image-anim w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «МЕНЮ» С ФОТОГРАФИЯМИ ==================== -->
+    <section id="menu" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/60">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium mb-2">Меню пекарни</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
+            На каждый день и к утреннему кофе
+          </h2>
+        </div>
+
+        <!-- Вкладки категорий с плавным скользящим индикатором -->
+        <div data-reveal data-delay="100" class="flex justify-center mb-10">
+          <div id="menu-tablist" class="relative inline-flex flex-wrap justify-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-cream border border-sandDark/80" role="tablist" aria-label="Категории меню">
+            <span id="menu-tab-indicator" aria-hidden="true" class="absolute top-0 left-0 rounded-full bg-charcoal pointer-events-none opacity-0"></span>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-tab="coffee"
+              onclick="switchMenuTab('coffee')"
+              class="menu-tab relative z-10 px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer text-cream"
+            >
+              Кофе и напитки
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="bakery"
+              onclick="switchMenuTab('bakery')"
+              class="menu-tab relative z-10 px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer text-muted hover:text-charcoal"
+            >
+              Выпечка и хлеб
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="breakfast"
+              onclick="switchMenuTab('breakfast')"
+              class="menu-tab relative z-10 px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer text-muted hover:text-charcoal"
+            >
+              Завтраки весь день
+            </button>
+          </div>
+        </div>
+
+        <!-- Контейнер позиций меню (рендерится через JS с карточками и crossfade) -->
+        <div data-reveal data-delay="160" class="bg-cream rounded-3xl p-4 sm:p-8 border border-sandDark/80">
+          <div id="menu-items-container" class="menu-panel space-y-2.5" role="tabpanel"></div>
+
+          <div class="mt-7 pt-5 border-t border-sandDark/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-[13px] text-muted px-2">
+            <span>Любой кофейный напиток готовим на овсяном, кокосовом или безлактозном молоке (+60 ₽)</span>
+            <button
+              type="button"
+              onclick="openLegalModal('allergens', this)"
+              class="text-left sm:text-right underline decoration-sandDark text-charcoal hover:text-terracotta transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Состав, КБЖУ и аллергены
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «О НАС / ПОДХОД» ==================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+          <div class="lg:col-span-5">
+            <div data-reveal-media class="image-reveal rounded-3xl overflow-hidden bg-sand aspect-[4/3]">
+              <img
+                id="about-parallax-img"
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80"
+                alt="Интерьер кофейни Тесто и Зерно с деревянными столами и дневным светом"
+                onerror="this.src='https://placehold.co/800x600/F2ECE4/231F20?text=Интерьер+кофейни'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div data-reveal>
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium mb-2">О пекарне</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal leading-snug">
+                Небольшое место на районе, где знают, как вы пьете утренний фильтр
+              </h2>
+            </div>
+            <p data-reveal data-delay="100" class="text-muted leading-relaxed">
+              Мы открыли «Тесто и Зерно» как пекарню шаговой доступности без суеты и сложных правил. Тесто для хлеба и слоеных изделий вызревает от 24 до 36 часов на живой пшеничной закваске без промышленных улучшителей.
+            </p>
+            <p data-reveal data-delay="180" class="text-muted leading-relaxed">
+              Забегайте за горячей булкой по дороге на работу или оставайтесь поработать за длинным дубовым столом — мы всегда рады гостям и собакам.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 коротких факта в ряд с поочередным появлением (stagger 100ms) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-reveal data-delay="0" class="p-7 rounded-2xl bg-sand/70 border border-sandDark/60 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-terracotta border border-sandDark/70">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3 2-5 5-5 9s2 7 5 9m0-18c3 2 5 5 5 9s-2 7-5 9" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Своя закваска</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Замешиваем тесто на цельнозерновой и фермерской муке. Хлеб долго остается мягким внутри и с хрустящей корочкой.
+            </p>
+          </div>
+
+          <div data-reveal data-delay="100" class="p-7 rounded-2xl bg-sand/70 border border-sandDark/60 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-terracotta border border-sandDark/70">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zm3-4h8" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Зерно свежей обжарки</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Работаем с локальными обжарщиками. Каждый день варим два сорта в воронке и батч-брю, настраиваем эспрессо с утра.
+            </p>
+          </div>
+
+          <div data-reveal data-delay="200" class="p-7 rounded-2xl bg-sand/70 border border-sandDark/60 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-terracotta border border-sandDark/70">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9H4V6zm-2 9h20l-1.5 3h-17L2 15z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Удобно с ноутбуком</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Под каждым столом есть розетки, стабильный быстрый Wi-Fi и спокойный фоновый плейлист без громкой музыки.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «ГАЛЕРЕЯ ПЕКАРНИ» ==================== -->
+    <section id="gallery" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium mb-2">Атмосфера</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal">Утро в пекарне</h2>
+          </div>
+          <p class="text-sm text-muted max-w-md">
+            Открытая кухня, утренний замес теста, воронка и дневной свет в зале.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «ЧАСТЫЕ ВОПРОСЫ (FAQ)» ==================== -->
+    <section id="faq" class="py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="text-center mb-10 sm:mb-12">
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium mb-2">Частые вопросы</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal">Полезно знать перед визитом</h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «КОНТАКТЫ, КАРТА И БРОНИРОВАНИЕ» ==================== -->
+    <section id="contacts" class="py-16 sm:py-24 bg-sand/60 border-t border-sandDark/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Левая колонка: адрес, график, реальная Яндекс.Карта -->
+          <div data-reveal class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium mb-2">Контакты</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-charcoal">Ждем в гости каждый день</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="space-y-1.5">
+                <p class="text-xs uppercase tracking-wider text-muted">Адрес</p>
+                <p class="text-base font-medium text-charcoal">ул. Малая Бронная, 14</p>
+                <p class="text-sm text-muted">Вход через арку со двора, 1 этаж</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs uppercase tracking-wider text-muted">Часы работы (МСК)</p>
+                <p class="text-sm text-charcoal"><span class="font-medium">Будни:</span> 07:30 – 21:00</p>
+                <p class="text-sm text-charcoal"><span class="font-medium">Выходные:</span> 08:30 – 22:00</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs uppercase tracking-wider text-muted">Телефон</p>
+                <a href="tel:+74951234567" class="inline-block text-base font-medium text-charcoal hover:text-terracotta transition-colors whitespace-nowrap">
+                  +7 (495) 123-45-67
+                </a>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs uppercase tracking-wider text-muted">Мессенджеры</p>
+                <div class="flex items-center gap-3 pt-0.5">
+                  <a
+                    href="https://t.me/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-1.5 rounded-full bg-cream border border-sandDark text-xs font-medium text-charcoal hover:border-charcoal transition-colors"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href="https://wa.me/74951234567"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-1.5 rounded-full bg-cream border border-sandDark text-xs font-medium text-charcoal hover:border-charcoal transition-colors"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Реальная интерактивная Яндекс.Карта -->
+            <div class="rounded-2xl overflow-hidden bg-cream border border-sandDark">
+              <div class="relative h-64 sm:h-72 w-full bg-sand">
+                <iframe
+                  title="Пекарня Тесто и Зерно на Яндекс Картах"
+                  src="https://yandex.ru/map-widget/v1/?ll=37.5955%2C55.7618&z=16&pt=37.5955,55.7618,pm2rdm"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="px-4 py-3.5 bg-cream border-t border-sandDark/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs text-muted">м. Тверская / Пушкинская — 7 мин пешком</span>
+                <a
+                  href="https://yandex.ru/maps/?text=Москва,+Малая+Бронная,+14"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-charcoal hover:text-terracotta transition-colors whitespace-nowrap"
+                >
+                  Построить маршрут в Яндекс Картах &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: структурированная форма (Бронь столика / Предзаказ хлеба) -->
+          <div data-reveal data-delay="120" class="lg:col-span-6">
+            <div class="bg-cream rounded-3xl p-6 sm:p-9 border border-sandDark/80">
+              <div id="inline-form-wrapper">
+                <h3 class="font-serif text-2xl sm:text-3xl font-normal text-charcoal mb-2">
+                  Бронь столика или предзаказ
+                </h3>
+                <p class="text-sm text-muted mb-5">
+                  Выберите сценарий — мы подготовим столик или отложим свежую буханку хлеба к вашему визиту.
+                </p>
+
+                <!-- Переключатель сценария в встроенной форме -->
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-sand mb-6">
+                  <button
+                    type="button"
+                    onclick="switchFormMode('inline', 'table')"
+                    id="inline-mode-table"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-charcoal text-cream"
+                  >
+                    Бронь столика
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchFormMode('inline', 'preorder')"
+                    id="inline-mode-preorder"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer text-muted hover:text-charcoal"
+                  >
+                    Предзаказ хлеба
+                  </button>
+                </div>
+
+                <form id="inline-booking-form" onsubmit="handleBookingSubmit(event, 'inline')" novalidate class="space-y-4">
+                  <input type="hidden" name="mode" id="inline-mode-input" value="table" />
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-name" class="block text-xs font-medium text-charcoal mb-1.5">Ваше имя *</label>
+                      <input
+                        id="inline-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="Например, Алексей"
+                        class="w-full h-11 px-4 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta"
+                      />
+                    </div>
+                    <div>
+                      <label for="inline-phone" class="block text-xs font-medium text-charcoal mb-1.5">Телефон или Telegram *</label>
+                      <input
+                        id="inline-phone"
+                        name="phone"
+                        type="text"
+                        required
+                        placeholder="+7 (999) 000-00-00"
+                        class="w-full h-11 px-4 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Дата и время -->
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-date" class="block text-xs font-medium text-charcoal mb-1.5">Дата *</label>
+                      <input
+                        id="inline-date"
+                        name="date"
+                        type="date"
+                        required
+                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                      />
+                    </div>
+                    <div>
+                      <label for="inline-time" class="block text-xs font-medium text-charcoal mb-1.5">Время *</label>
+                      <select
+                        id="inline-time"
+                        name="time"
+                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                      >
+                        <option value="09:00">09:00</option>
+                        <option value="10:30" selected>10:30</option>
+                        <option value="12:00">12:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="16:30">16:30</option>
+                        <option value="18:30">18:30</option>
+                        <option value="20:00">20:00</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Поля для брони столика -->
+                  <div id="inline-table-fields">
+                    <label for="inline-guests" class="block text-xs font-medium text-charcoal mb-1.5">Количество гостей</label>
+                    <select
+                      id="inline-guests"
+                      name="guests"
+                      class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                    >
+                      <option value="1 гость">1 гость (место у окна / с ноутбуком)</option>
+                      <option value="2 гостя" selected>2 гостя</option>
+                      <option value="3–4 гостя">3–4 гостя</option>
+                      <option value="5–6 гостей">5–6 гостей (большой стол)</option>
+                    </select>
+                  </div>
+
+                  <!-- Поля для предзаказа хлеба -->
+                  <div id="inline-preorder-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                      <label for="inline-bread" class="block text-xs font-medium text-charcoal mb-1.5">Что отложить</label>
+                      <select
+                        id="inline-bread"
+                        name="bread"
+                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                      >
+                        <option value="Хлеб Тартин (750 г)">Хлеб Тартин (750 г) — 360 ₽</option>
+                        <option value="Бородинский на закваске (500 г)">Бородинский (500 г) — 290 ₽</option>
+                        <option value="Набор из 4 круассанов">Набор из 4 круассанов — 840 ₽</option>
+                        <option value="Кардамоновые булки (3 шт.)">Кардамоновые булки (3 шт.) — 690 ₽</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="inline-qty" class="block text-xs font-medium text-charcoal mb-1.5">Кол-во</label>
+                      <input
+                        id="inline-qty"
+                        name="qty"
+                        type="number"
+                        min="1"
+                        max="10"
+                        value="1"
+                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="inline-comment" class="block text-xs font-medium text-charcoal mb-1.5">Комментарий (необязательно)</label>
+                    <input
+                      id="inline-comment"
+                      name="comment"
+                      type="text"
+                      placeholder="Например, будем с собакой или нужна нарезка хлеба"
+                      class="w-full h-11 px-4 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta"
+                    />
+                  </div>
+
+                  <!-- Обязательное согласие по 152-ФЗ (по умолчанию снято) -->
+                  <label class="flex items-start gap-2.5 pt-1 text-xs text-muted leading-relaxed cursor-pointer">
+                    <input
+                      id="inline-consent"
+                      name="consent"
+                      type="checkbox"
+                      required
+                      class="mt-0.5 w-4 h-4 rounded border-sandDark accent-terracotta cursor-pointer shrink-0"
+                    />
+                    <span>
+                      Я даю <button type="button" onclick="openLegalModal('consent', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">согласие на обработку персональных данных</button> согласно <button type="button" onclick="openLegalModal('privacy', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">Политике конфиденциальности</button>.
+                    </span>
+                  </label>
+
+                  <div id="inline-form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+                  <button
+                    type="submit"
+                    class="btn-editorial w-full py-3.5 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaHover cursor-pointer"
+                  >
+                    Отправить заявку
+                  </button>
+                </form>
+              </div>
+
+              <!-- Экран успешной демонстрационной отправки (встроенная форма) -->
+              <div id="inline-form-status" class="hidden py-6 text-center space-y-4">
+                <div class="w-12 h-12 mx-auto rounded-full bg-sand border border-sandDark flex items-center justify-center text-terracotta">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">Демо-отправка</p>
+                  <h4 class="font-serif text-2xl text-charcoal">Заявка сформирована</h4>
+                </div>
+                <p id="inline-form-status-text" class="text-sm text-muted leading-relaxed max-w-md mx-auto"></p>
+                <div class="pt-2">
+                  <button
+                    type="button"
+                    onclick="resetBookingSuccess('inline')"
+                    class="btn-editorial px-6 py-2.5 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-sandDark cursor-pointer"
+                  >
+                    Оформить ещё одну заявку
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) С РЕКВИЗИТАМИ ==================== -->
+  <footer class="bg-cream border-t border-sandDark/80 py-12 text-sm text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="font-serif text-xl text-charcoal">Тесто и Зерно</span>
+          <p class="text-xs text-muted mt-1">Городская пекарня и спешелти-кофейня · ул. Малая Бронная, 14</p>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs">
+          <a href="#menu" class="hover:text-charcoal transition-colors">Меню</a>
+          <a href="#about" class="hover:text-charcoal transition-colors">О пекарне</a>
+          <a href="#gallery" class="hover:text-charcoal transition-colors">Атмосфера</a>
+          <a href="#faq" class="hover:text-charcoal transition-colors">Вопросы</a>
+          <a href="#contacts" class="hover:text-charcoal transition-colors">Контакты</a>
+        </div>
+      </div>
+
+      <!-- Юридические документы и настройки cookie -->
+      <div class="pt-6 border-t border-sandDark/70 flex flex-wrap gap-x-6 gap-y-2 text-xs">
+        <button type="button" onclick="openLegalModal('privacy', this)" class="hover:text-charcoal underline decoration-sandDark cursor-pointer">
+          Политика обработки персональных данных
+        </button>
+        <button type="button" onclick="openLegalModal('consent', this)" class="hover:text-charcoal underline decoration-sandDark cursor-pointer">
+          Согласие на обработку персональных данных
+        </button>
+        <button type="button" onclick="openLegalModal('allergens', this)" class="hover:text-charcoal underline decoration-sandDark cursor-pointer">
+          Состав, КБЖУ и аллергены
+        </button>
+        <button type="button" onclick="showCookieBanner(true)" class="hover:text-charcoal underline decoration-sandDark cursor-pointer">
+          Настройки файлов cookie
+        </button>
+      </div>
+
+      <!-- Реквизиты оператора и оговорка по ст. 437 ГК РФ -->
+      <div class="pt-4 border-t border-sandDark/50 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs leading-relaxed text-muted">
+        <div class="lg:col-span-7 space-y-1">
+          <p>ИП Смирнов Андрей Викторович · ИНН 770312345678 · ОГРНИП 323774600123456</p>
+          <p>Юридический адрес: 123104, г. Москва, ул. Малая Бронная, д. 14 · E-mail по вопросам ПДн: privacy@testoizerno.ru</p>
+          <p>© <span id="current-year"></span> «Тесто и Зерно». Все права защищены.</p>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <p>
+            Информация на сайте, включая цены и ассортимент, носит ознакомительный характер и не является публичной офертой, определяемой положениями статьи 437 Гражданского кодекса РФ.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ / ПРЕДЗАКАЗА ==================== -->
+  <div
+    id="booking-modal"
+    class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    onclick="if (event.target === this) closeBookingModal()"
+  >
+    <div class="modal-panel bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 border border-sandDark shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        id="booking-modal-close-btn"
+        aria-label="Закрыть окно"
+        onclick="closeBookingModal()"
+        class="btn-editorial absolute top-5 right-5 p-2 rounded-full bg-sand text-muted hover:text-charcoal cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-form-wrapper">
+        <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium mb-1">Онлайн-заявка</p>
+        <h3 id="modal-title" class="font-serif text-2xl text-charcoal mb-4">Забронировать столик</h3>
+
+        <!-- Переключатель сценария в модалке -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-sand mb-5">
+          <button
+            type="button"
+            onclick="switchFormMode('modal', 'table')"
+            id="modal-mode-table"
+            class="py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer bg-charcoal text-cream"
+          >
+            Бронь столика
+          </button>
+          <button
+            type="button"
+            onclick="switchFormMode('modal', 'preorder')"
+            id="modal-mode-preorder"
+            class="py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer text-muted hover:text-charcoal"
+          >
+            Предзаказ хлеба
+          </button>
+        </div>
+
+        <form id="modal-booking-form" onsubmit="handleBookingSubmit(event, 'modal')" novalidate class="space-y-3.5">
+          <input type="hidden" name="mode" id="modal-mode-input" value="table" />
+
+          <div>
+            <label for="modal-name" class="block text-xs font-medium text-charcoal mb-1">Ваше имя *</label>
+            <input
+              id="modal-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Ирина"
+              class="w-full h-11 px-4 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+            />
+          </div>
+
+          <div>
+            <label for="modal-phone" class="block text-xs font-medium text-charcoal mb-1">Телефон или Telegram *</label>
+            <input
+              id="modal-phone"
+              name="phone"
+              type="text"
+              required
+              placeholder="+7 (999) 000-00-00"
+              class="w-full h-11 px-4 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="modal-date" class="block text-xs font-medium text-charcoal mb-1">Дата *</label>
+              <input
+                id="modal-date"
+                name="date"
+                type="date"
+                required
+                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+              />
+            </div>
+            <div>
+              <label for="modal-time" class="block text-xs font-medium text-charcoal mb-1">Время *</label>
+              <select
+                id="modal-time"
+                name="time"
+                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+              >
+                <option value="09:00">09:00</option>
+                <option value="10:30" selected>10:30</option>
+                <option value="12:00">12:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:30">16:30</option>
+                <option value="18:30">18:30</option>
+                <option value="20:00">20:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modal-table-fields">
+            <label for="modal-guests" class="block text-xs font-medium text-charcoal mb-1">Количество гостей</label>
+            <select
+              id="modal-guests"
+              name="guests"
+              class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+            >
+              <option value="1 гость">1 гость</option>
+              <option value="2 гостя" selected>2 гостя</option>
+              <option value="3–4 гостя">3–4 гостя</option>
+              <option value="5–6 гостей">5–6 гостей</option>
+            </select>
+          </div>
+
+          <div id="modal-preorder-fields" class="hidden grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label for="modal-bread" class="block text-xs font-medium text-charcoal mb-1">Выпечка</label>
+              <select
+                id="modal-bread"
+                name="bread"
+                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+              >
+                <option value="Хлеб Тартин (750 г)">Хлеб Тартин — 360 ₽</option>
+                <option value="Бородинский (500 г)">Бородинский — 290 ₽</option>
+                <option value="Набор из 4 круассанов">4 круассана — 840 ₽</option>
+              </select>
+            </div>
+            <div>
+              <label for="modal-qty" class="block text-xs font-medium text-charcoal mb-1">Кол-во</label>
+              <input
+                id="modal-qty"
+                name="qty"
+                type="number"
+                min="1"
+                max="10"
+                value="1"
+                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+              />
+            </div>
+          </div>
+
+          <!-- Обязательное согласие по 152-ФЗ -->
+          <label class="flex items-start gap-2.5 pt-1 text-xs text-muted leading-relaxed cursor-pointer">
+            <input
+              id="modal-consent"
+              name="consent"
+              type="checkbox"
+              required
+              class="mt-0.5 w-4 h-4 rounded border-sandDark accent-terracotta cursor-pointer shrink-0"
+            />
+            <span>
+              Соглашаюсь с <button type="button" onclick="openLegalModal('consent', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">обработкой ПДн</button> и <button type="button" onclick="openLegalModal('privacy', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">Политикой конфиденциальности</button>.
+            </span>
+          </label>
+
+          <div id="modal-form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+          <button
+            type="submit"
+            class="btn-editorial w-full py-3 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta cursor-pointer"
+          >
+            Подтвердить заявку
+          </button>
+        </form>
+      </div>
+
+      <!-- Экран успешной демонстрационной отправки (модальное окно) -->
+      <div id="modal-form-status" class="hidden py-6 text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-sand border border-sandDark flex items-center justify-center text-terracotta">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium">Демо-отправка</p>
+          <h4 class="font-serif text-2xl text-charcoal">Заявка сформирована</h4>
+        </div>
+        <p id="modal-form-status-text" class="text-sm text-muted leading-relaxed"></p>
+        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+          <button
+            type="button"
+            onclick="resetBookingSuccess('modal')"
+            class="btn-editorial px-5 py-2.5 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-sandDark cursor-pointer"
+          >
+            Новая заявка
+          </button>
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="btn-editorial px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta cursor-pointer"
+          >
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ЮРИДИЧЕСКИХ ДОКУМЕНТОВ И КБЖУ ==================== -->
+  <div
+    id="legal-modal"
+    class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+    onclick="if (event.target === this) closeLegalModal()"
+  >
+    <div class="modal-panel bg-cream rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-sandDark shadow-xl relative">
+      <div class="p-5 sm:px-8 border-b border-sandDark/70 flex items-center justify-between gap-4 shrink-0">
+        <h3 id="legal-modal-title" class="font-serif text-xl sm:text-2xl text-charcoal">Документ</h3>
+        <button
+          type="button"
+          id="legal-modal-close-btn"
+          aria-label="Закрыть документ"
+          onclick="closeLegalModal()"
+          class="p-2 rounded-full bg-sand text-muted hover:text-charcoal transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 sm:px-8 overflow-y-auto text-sm text-muted leading-relaxed space-y-4"></div>
+      <div class="p-4 sm:px-8 border-t border-sandDark/70 flex justify-end shrink-0">
+        <button
+          type="button"
+          onclick="closeLegalModal()"
+          class="btn-editorial px-6 py-2.5 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta cursor-pointer"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== КОМПАКТНЫЙ БАННЕР COOKIE ==================== -->
+  <div
+    id="cookie-banner"
+    class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-40 sm:max-w-md bg-cream/96 backdrop-blur-md border border-sandDark rounded-2xl p-4 sm:p-5 shadow-lg"
+    role="region"
+    aria-label="Уведомление об использовании файлов cookie"
+  >
+    <p class="text-xs text-muted leading-relaxed mb-3.5">
+      Мы используем технические файлы cookie для сохранения ваших настроек на сайте. Подробнее в
+      <button type="button" onclick="openLegalModal('privacy', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">Политике обработки ПДн</button>.
+    </p>
+    <div class="flex items-center justify-end gap-2">
+      <button
+        type="button"
+        onclick="saveCookieChoice('essential')"
+        class="px-3.5 py-2 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-sandDark transition-colors cursor-pointer"
+      >
+        Только необходимые
+      </button>
+      <button
+        type="button"
+        onclick="saveCookieChoice('all')"
+        class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta transition-colors cursor-pointer"
+      >
+        Принять все
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТЫ И ЕДИНАЯ КОНФИГУРАЦИЯ ==================== -->
+  <script>
+    /**
+     * ЕДИНАЯ КОНФИГУРАЦИЯ САЙТА (удобно менять при адаптации под реального заказчика)
+     */
+    const SITE_CONFIG = {
+      timeZone: 'Europe/Moscow',
+      schedule: {
+        weekday: { open: '07:30', close: '21:00', openMin: 7 * 60 + 30, closeMin: 21 * 60 },
+        weekend: { open: '08:30', close: '22:00', openMin: 8 * 60 + 30, closeMin: 22 * 60 },
+      },
+      menu: {
+        coffee: [
+          {
+            name: 'Фильтр-кофе (батч-брю)',
+            description: 'Зерно свежей обжарки, меняем лот каждые два дня · 250 / 350 мл',
+            price: '210 / 260 ₽',
+            image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Капучино',
+            description: 'Двойной эспрессо на Бразилии и шелковистая молочная пена · 250 мл',
+            price: '250 ₽',
+            image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Флэт уайт',
+            description: 'Насыщенный кофейный вкус на двойном ристретто · 200 мл',
+            price: '270 ₽',
+            image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Воронка V60',
+            description: 'Ручное заваривание: Эфиопия или Колумбия на выбор · 250 мл',
+            price: '310 ₽',
+            image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Какао на темном шоколаде',
+            description: 'Бельгийский шоколад 70%, молоко и щепотка морской соли · 250 мл',
+            price: '290 ₽',
+            image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=300&q=75',
+          },
+        ],
+        bakery: [
+          {
+            name: 'Классический круассан',
+            description: 'Слоеное тесто на сливочном масле 82,5%, 36 часов ферментации',
+            price: '220 ₽',
+            image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Круассан с миндальным кремом',
+            description: 'Пропитан цитрусовым сиропом, запечен с франжипаном и миндалем',
+            price: '310 ₽',
+            image: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Кардамоновая булка',
+            description: 'Сдобное тесто на закваске, свежемолотый зеленый кардамон и тростниковый сахар',
+            price: '240 ₽',
+            image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Хлеб Тартин (буханка 750 г)',
+            description: 'Пшеничная мука высшего и цельнозернового помола, вода, морская соль, закваска',
+            price: '360 ₽',
+            image: 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Бородинский на ржаной закваске',
+            description: 'С ферментированным солодом, кориандром и медом · 500 г',
+            price: '290 ₽',
+            image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=75',
+          },
+        ],
+        breakfast: [
+          {
+            name: 'Скрэмбл на бриоши со слабосоленым лососем',
+            description: 'Поджаренный ломтик домашней бриоши, три фермерских яйца, крем-чиз и зеленый лук',
+            price: '560 ₽',
+            image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Тартин с авокадо и яйцом пашот',
+            description: 'Хлеб на закваске, спелый авокадо, вяленые томаты и тыквенные семечки',
+            price: '490 ₽',
+            image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Сырники из фермерского творога',
+            description: 'С минимальным добавлением муки, подаем со сметаной 25% и ягодным соусом',
+            price: '420 ₽',
+            image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=300&q=75',
+          },
+          {
+            name: 'Овсяная каша на топленом молоке',
+            description: 'Долгой варки, с карамелизированным яблоком, грецким орехом и корицей',
+            price: '340 ₽',
+            image: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=300&q=75',
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+          caption: 'Утренний тартин из печи',
+        },
+        {
+          src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
+          caption: 'Спешелти-эспрессо и фильтр',
+        },
+        {
+          src: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+          caption: 'Слоеная выпечка на масле 82,5%',
+        },
+        {
+          src: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80',
+          caption: 'Светлый зал и дубовый стол',
+        },
+      ],
+      faq: [
+        {
+          q: 'Можно ли прийти с собакой?',
+          a: 'Да, мы dog-friendly. У входа всегда стоит миска со свежей водой, а бариста с радостью угостит питомца водой и подскажет самый удобный столик.',
+        },
+        {
+          q: 'Есть ли Wi-Fi и розетки для работы с ноутбуком?',
+          a: 'Да, в зале работает быстрый Wi-Fi, а вдоль длинного дубового стола и у окна выведены розетки под каждым местом.',
+        },
+        {
+          q: 'Как заказать хлеб заранее, чтобы его не разобрали?',
+          a: 'Переключите форму ниже на вкладку «Предзаказ хлеба» или нажмите «Отложить хлеб» вверху страницы. Мы отложим свежую буханку к выбранному времени.',
+        },
+        {
+          q: 'Какие альтернативы коровьему молоку у вас есть?',
+          a: 'Готовим любой напиток на овсяном, кокосовом, миндальном или безлактозном молоке (+60 ₽ к стоимости напитка).',
+        },
+      ],
+    };
+
+    // ---------- 1. ДИНАМИЧЕСКИЙ ГРАФИК РАБОТЫ ПО ВРЕМЕНИ МОСКВЫ ----------
+    function updateDynamicHours() {
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: SITE_CONFIG.timeZone,
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        const parts = formatter.formatToParts(now);
+        const weekday = parts.find((p) => p.type === 'weekday')?.value || 'Mon';
+        const hour = parseInt(parts.find((p) => p.type === 'hour')?.value || '10', 10);
+        const minute = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
+
+        const isWeekend = weekday === 'Sat' || weekday === 'Sun';
+        const todaySchedule = isWeekend ? SITE_CONFIG.schedule.weekend : SITE_CONFIG.schedule.weekday;
+        const nowMinutes = (hour % 24) * 60 + minute;
+        const isOpen = nowMinutes >= todaySchedule.openMin && nowMinutes < todaySchedule.closeMin;
+
+        const badge = document.getElementById('hero-hours-badge');
+        const dot = document.getElementById('hero-status-dot');
+
+        if (isOpen) {
+          badge.textContent = `Открыты сегодня с ${todaySchedule.open} до ${todaySchedule.close} (МСК)`;
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-600 shrink-0';
+        } else {
+          badge.textContent = `Сейчас закрыты · График сегодня: ${todaySchedule.open}–${todaySchedule.close} (МСК)`;
+          dot.className = 'w-2 h-2 rounded-full bg-terracotta shrink-0';
+        }
+      } catch (e) {
+        document.getElementById('hero-hours-badge').textContent = 'Будни 07:30–21:00 · Выходные 08:30–22:00';
+      }
+    }
+
+    // ---------- 2. МЕНЮ С ФОТОГРАФИЯМИ, МИКРОАНИМАЦИЯМИ И СКОЛЬЗЯЩИМ ИНДИКАТОРОМ ----------
+    let activeMenuCategory = 'coffee';
+    let menuSwitchTimer = null;
+
+    function renderMenu(category) {
+      const container = document.getElementById('menu-items-container');
+      const items = SITE_CONFIG.menu[category] || [];
+
+      container.innerHTML = items
+        .map(
+          (item) => `
+          <div class="menu-card p-3 sm:p-4 rounded-2xl border border-transparent flex items-center gap-4 sm:gap-5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-sand border border-sandDark/70 shrink-0">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/160x160/F2ECE4/231F20?text=ТЗ'"
+                class="menu-card-img w-full h-full object-cover"
+              />
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
+              <div class="space-y-1">
+                <h3 class="font-medium text-base text-charcoal leading-snug">${item.name}</h3>
+                <p class="text-sm text-muted leading-relaxed">${item.description}</p>
+              </div>
+              <div class="text-base font-medium text-charcoal whitespace-nowrap sm:text-right pt-0.5 sm:pt-0">
+                ${item.price}
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function positionTabIndicator(activeTab) {
+      const indicator = document.getElementById('menu-tab-indicator');
+      if (!indicator || !activeTab) return;
+      indicator.style.width = `${activeTab.offsetWidth}px`;
+      indicator.style.height = `${activeTab.offsetHeight}px`;
+      indicator.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+      indicator.style.opacity = '1';
+    }
+
+    function switchMenuTab(category, immediate = false) {
+      const tabs = document.querySelectorAll('.menu-tab');
+      let activeTabEl = null;
+
+      tabs.forEach((tab) => {
+        const isSelected = tab.getAttribute('data-tab') === category;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        tab.className = isSelected
+          ? 'menu-tab relative z-10 px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer text-cream'
+          : 'menu-tab relative z-10 px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer text-muted hover:text-charcoal';
+        if (isSelected) activeTabEl = tab;
+      });
+
+      positionTabIndicator(activeTabEl);
+
+      const container = document.getElementById('menu-items-container');
+      if (immediate || category === activeMenuCategory) {
+        activeMenuCategory = category;
+        renderMenu(category);
+        return;
+      }
+
+      activeMenuCategory = category;
+      clearTimeout(menuSwitchTimer);
+      container.classList.add('is-switching');
+      menuSwitchTimer = setTimeout(() => {
+        renderMenu(category);
+        requestAnimationFrame(() => {
+          container.classList.remove('is-switching');
+        });
+      }, 190);
+    }
+
+    // Поддержка стрелок влево/вправо для вкладок меню (a11y)
+    document.getElementById('menu-tablist').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const tabs = Array.from(document.querySelectorAll('.menu-tab'));
+      const currentIdx = tabs.indexOf(document.activeElement);
+      if (currentIdx === -1) return;
+      e.preventDefault();
+      const nextIdx = e.key === 'ArrowRight' ? (currentIdx + 1) % tabs.length : (currentIdx - 1 + tabs.length) % tabs.length;
+      tabs[nextIdx].focus();
+      switchMenuTab(tabs[nextIdx].getAttribute('data-tab'));
+    });
+
+    // ---------- 3. ГАЛЕРЕЯ И FAQ ----------
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = SITE_CONFIG.gallery
+        .map(
+          (item, idx) => `
+          <figure data-reveal data-delay="${idx * 100}" class="group space-y-2.5">
+            <div data-reveal-media data-delay="${idx * 100}" class="image-reveal rounded-2xl overflow-hidden bg-cream border border-sandDark/70 aspect-[4/5]">
+              <img
+                src="${item.src}"
+                alt="${item.caption}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/500x625/F2ECE4/231F20?text=Тесто+и+Зерно'"
+                class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+              />
+            </div>
+            <figcaption class="text-xs text-muted px-1">${item.caption}</figcaption>
+          </figure>
+        `
+        )
+        .join('');
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faq-list');
+      container.innerHTML = SITE_CONFIG.faq
+        .map(
+          (item, idx) => `
+          <details data-reveal data-delay="${idx * 80}" class="group rounded-2xl bg-sand/60 border border-sandDark/70 open:bg-cream transition-colors" ${idx === 0 ? 'open' : ''}>
+            <summary class="flex items-center justify-between gap-4 p-5 sm:px-6 cursor-pointer list-none font-medium text-base text-charcoal">
+              <span>${item.q}</span>
+              <span class="w-7 h-7 rounded-full bg-cream border border-sandDark flex items-center justify-center text-muted group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 text-sm text-muted leading-relaxed">
+              ${item.a}
+            </div>
+          </details>
+        `
+        )
+        .join('');
+    }
+
+    // ---------- 4. МОБИЛЬНОЕ МЕНЮ (С ARIA-EXPANDED) ----------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const burger = document.getElementById('burger-icon');
+      const close = document.getElementById('close-icon');
+      const willOpen = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !willOpen);
+      burger.classList.toggle('hidden', willOpen);
+      close.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    // ---------- 5. ПЕРЕКЛЮЧЕНИЕ СЦЕНАРИЯ (БРОНЬ СТОЛИКА / ПРЕДЗАКАЗ ХЛЕБА) ----------
+    function switchFormMode(source, mode) {
+      document.getElementById(`${source}-mode-input`).value = mode;
+
+      const tableBtn = document.getElementById(`${source}-mode-table`);
+      const preorderBtn = document.getElementById(`${source}-mode-preorder`);
+      const tableFields = document.getElementById(`${source}-table-fields`);
+      const preorderFields = document.getElementById(`${source}-preorder-fields`);
+
+      const isTable = mode === 'table';
+      const activeClass =
+        source === 'inline'
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-charcoal text-cream'
+          : 'py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer bg-charcoal text-cream';
+      const inactiveClass =
+        source === 'inline'
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer text-muted hover:text-charcoal'
+          : 'py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer text-muted hover:text-charcoal';
+
+      tableBtn.className = isTable ? activeClass : inactiveClass;
+      preorderBtn.className = !isTable ? activeClass : inactiveClass;
+      tableFields.classList.toggle('hidden', !isTable);
+      preorderFields.classList.toggle('hidden', isTable);
+
+      if (source === 'modal') {
+        document.getElementById('modal-title').textContent = isTable ? 'Забронировать столик' : 'Предзаказ хлеба';
+      }
+    }
+
+    // ---------- 6. УПРАВЛЕНИЕ МОДАЛКАМИ, ПЛАВНЫМИ ПЕРЕХОДАМИ И ПООЧЕРЕДНЫМ ESCAPE ----------
+    let lastFocusedBookingTrigger = null;
+    let lastFocusedLegalTrigger = null;
+
+    function animateOpenModal(modalEl) {
+      modalEl.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      requestAnimationFrame(() => {
+        modalEl.classList.add('is-open');
+      });
+    }
+
+    function animateCloseModal(modalEl, onDone) {
+      if (modalEl.classList.contains('hidden')) return;
+      modalEl.classList.remove('is-open');
+      setTimeout(() => {
+        modalEl.classList.add('hidden');
+        const bookingClosed = document.getElementById('booking-modal').classList.contains('hidden');
+        const legalClosed = document.getElementById('legal-modal').classList.contains('hidden');
+        if (bookingClosed && legalClosed) {
+          document.body.classList.remove('overflow-hidden');
+        }
+        if (typeof onDone === 'function') onDone();
+      }, 240);
+    }
+
+    function openBookingModal(mode = 'table', triggerEl = null) {
+      lastFocusedBookingTrigger = triggerEl || document.activeElement;
+      resetBookingSuccess('modal');
+      switchFormMode('modal', mode);
+      document.getElementById('modal-form-error').classList.add('hidden');
+      const modal = document.getElementById('booking-modal');
+      animateOpenModal(modal);
+      setTimeout(() => document.getElementById('modal-name').focus(), 60);
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      animateCloseModal(modal, () => {
+        if (lastFocusedBookingTrigger && typeof lastFocusedBookingTrigger.focus === 'function') {
+          lastFocusedBookingTrigger.focus();
+        }
+      });
+    }
+
+    // Юридические документы + таблица КБЖУ
+    const LEGAL_DOCS = {
+      privacy: {
+        title: 'Политика обработки персональных данных',
+        html: `
+          <p><strong class="text-charcoal">1. Общие положения</strong><br>Настоящая Политика составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры по обеспечению безопасности персональных данных ИП Смирнова Андрея Викторовича (ИНН 770312345678, далее — Оператор).</p>
+          <p><strong class="text-charcoal">2. Какие данные мы собираем</strong><br>При заполнении форм бронирования или предзаказа Оператор обрабатывает: имя, номер телефона или никнейм в мессенджере, дату/время визита и комментарий. Дополнительно сайт использует технические файлы cookie.</p>
+          <p><strong class="text-charcoal">3. Цели обработки</strong><br>Данные используются исключительно для подтверждения бронирования столика или резервации выпечки в пекарне «Тесто и Зерно».</p>
+          <p><strong class="text-charcoal">4. Использование файлов cookie</strong><br>Мы сохраняем технический файл cookie (<code class="text-xs bg-sand px-1.5 py-0.5 rounded">tz_cookie_consent</code>) для запоминания вашего выбора в уведомлении о cookie. Вы можете отключить cookie в настройках браузера.</p>
+          <p><strong class="text-charcoal">5. Хранение и отзыв согласия</strong><br>Данные хранятся на территории РФ. Запрос на уточнение или удаление данных можно направить на <strong class="text-charcoal">privacy@testoizerno.ru</strong>.</p>
+        `,
+      },
+      consent: {
+        title: 'Согласие на обработку персональных данных',
+        html: `
+          <p>Оставляя свои данные в форме заявки на сайте пекарни «Тесто и Зерно» и проставляя отметку в чекбоксе, я свободно, своей волей и в своем интересе даю согласие ИП Смирнову Андрею Викторовичу (ИНН 770312345678, адрес: 123104, г. Москва, ул. Малая Бронная, д. 14) на обработку моих персональных данных: имени, телефона (или аккаунта в мессенджере), параметров бронирования и комментария.</p>
+          <p><strong class="text-charcoal">Цель обработки:</strong> обратная связь для подтверждения бронирования столика либо предзаказа продукции пекарни.</p>
+          <p>Согласие действует до момента исполнения заявки либо до его отзыва путем направления уведомления на <strong class="text-charcoal">privacy@testoizerno.ru</strong>.</p>
+        `,
+      },
+      allergens: {
+        title: 'Состав, КБЖУ и аллергены',
+        html: `
+          <p>Ориентировочная пищевая ценность популярных позиций меню (на 100 г продукта, демонстрационная таблица):</p>
+          <div class="overflow-x-auto rounded-xl border border-sandDark">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sand text-charcoal">
+                <tr>
+                  <th class="py-2.5 px-3 font-medium">Позиция</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Ккал</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Б / Ж / У</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sandDark/60 bg-cream">
+                <tr><td class="py-2 px-3 text-charcoal">Классический круассан</td><td class="py-2 px-3 text-right">396</td><td class="py-2 px-3 text-right">7,8 / 21,4 / 42,5</td></tr>
+                <tr><td class="py-2 px-3 text-charcoal">Хлеб Тартин на закваске</td><td class="py-2 px-3 text-right">242</td><td class="py-2 px-3 text-right">8,1 / 1,2 / 49,4</td></tr>
+                <tr><td class="py-2 px-3 text-charcoal">Скрэмбл с лососем на бриоши</td><td class="py-2 px-3 text-right">218</td><td class="py-2 px-3 text-right">12,6 / 13,8 / 11,2</td></tr>
+                <tr><td class="py-2 px-3 text-charcoal">Сырники из фермерского творога</td><td class="py-2 px-3 text-right">234</td><td class="py-2 px-3 text-right">14,2 / 9,5 / 22,8</td></tr>
+                <tr><td class="py-2 px-3 text-charcoal">Капучино (250 мл, цельное молоко)</td><td class="py-2 px-3 text-right">112</td><td class="py-2 px-3 text-right">5,8 / 6,2 / 8,4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong class="text-charcoal">Потенциальные аллергены (ТР ТС 022/2011):</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong class="text-charcoal">Глютен:</strong> пшеничный и ржаной хлеб, круассаны, слойки, бриошь.</li>
+            <li><strong class="text-charcoal">Молоко (лактоза):</strong> сливочное масло, заварной крем, творог, классический кофе.</li>
+            <li><strong class="text-charcoal">Яйца, орехи, рыба и мед:</strong> завтраки, миндальный круассан, блюда с лососем, сезонные чаи.</li>
+          </ul>
+        `,
+      },
+    };
+
+    function openLegalModal(docKey, triggerEl = null) {
+      const doc = LEGAL_DOCS[docKey];
+      if (!doc) return;
+      lastFocusedLegalTrigger = triggerEl || document.activeElement;
+      document.getElementById('legal-modal-title').textContent = doc.title;
+      document.getElementById('legal-modal-body').innerHTML = doc.html;
+      const modal = document.getElementById('legal-modal');
+      animateOpenModal(modal);
+      setTimeout(() => document.getElementById('legal-modal-close-btn').focus(), 60);
+    }
+
+    function closeLegalModal() {
+      const legalModal = document.getElementById('legal-modal');
+      animateCloseModal(legalModal, () => {
+        if (lastFocusedLegalTrigger && typeof lastFocusedLegalTrigger.focus === 'function') {
+          lastFocusedLegalTrigger.focus();
+        }
+      });
+    }
+
+    // Поочередное закрытие модальных окон по Escape: сначала верхнее окно документа, затем окно брони
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const legalModal = document.getElementById('legal-modal');
+      const bookingModal = document.getElementById('booking-modal');
+      if (!legalModal.classList.contains('hidden')) {
+        closeLegalModal();
+      } else if (!bookingModal.classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+
+    // ---------- 7. РЕАЛЬНЫЕ COOKIE + РЕЗЕРВНЫЙ LOCALSTORAGE ----------
+    function setCookie(name, value, days) {
+      try {
+        const expires = new Date(Date.now() + days * 864e5).toUTCString();
+        document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    function getCookie(name) {
+      try {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(name) + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hasCookieConsent() {
+      if (getCookie('tz_cookie_consent')) return true;
+      try {
+        return Boolean(localStorage.getItem('tz_cookie_consent'));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showCookieBanner(force = false) {
+      const banner = document.getElementById('cookie-banner');
+      if (force || !hasCookieConsent()) {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function saveCookieChoice(choice) {
+      setCookie('tz_cookie_consent', choice, 180);
+      try {
+        localStorage.setItem('tz_cookie_consent', choice);
+      } catch (e) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    // ---------- 8. ОБРАБОТКА ФОРМ (С ПЛАВНЫМ ЭКРАНОМ УСПЕШНОЙ ДЕМО-ОТПРАВКИ) ----------
+    function resetBookingSuccess(source) {
+      const wrapper = document.getElementById(`${source}-form-wrapper`);
+      const statusBox = document.getElementById(`${source}-form-status`);
+      if (wrapper) wrapper.classList.remove('hidden');
+      if (statusBox) statusBox.classList.add('hidden');
+    }
+
+    function handleBookingSubmit(event, source) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.elements['name'].value.trim();
+      const phone = form.elements['phone'].value.trim();
+      const date = form.elements['date'].value;
+      const time = form.elements['time'].value;
+      const mode = form.elements['mode'].value;
+      const consent = form.elements['consent'].checked;
+
+      const errorBox = document.getElementById(`${source}-form-error`);
+      const statusBox = document.getElementById(`${source}-form-status`);
+      const statusText = document.getElementById(`${source}-form-status-text`);
+      const wrapper = document.getElementById(`${source}-form-wrapper`);
+
+      errorBox.classList.add('hidden');
+
+      if (!name) {
+        errorBox.textContent = 'Пожалуйста, укажите ваше имя.';
+        errorBox.classList.remove('hidden');
+        form.elements['name'].focus();
+        return;
+      }
+      if (phone.length < 5) {
+        errorBox.textContent = 'Укажите номер телефона или никнейм в Telegram.';
+        errorBox.classList.remove('hidden');
+        form.elements['phone'].focus();
+        return;
+      }
+      if (!date) {
+        errorBox.textContent = 'Выберите желаемую дату визита.';
+        errorBox.classList.remove('hidden');
+        form.elements['date'].focus();
+        return;
+      }
+      if (!consent) {
+        errorBox.textContent = 'Отметьте согласие на обработку персональных данных.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const details =
+        mode === 'table'
+          ? `столик (${form.elements['guests'].value}) на ${date} в ${time}`
+          : `предзаказ «${form.elements['bread'].value}» × ${form.elements['qty'].value} шт. на ${date} к ${time}`;
+
+      statusText.textContent = `Имитация отправки для ${name}: ${details}. На реальном сайте заказчика заявка сразу уходит в Telegram-бот или CRM пекарни.`;
+      wrapper.classList.add('hidden');
+      statusBox.classList.remove('hidden');
+      form.reset();
+      setDefaultFormDates();
+      switchFormMode(source, mode);
+    }
+
+    // ---------- 9. СИСТЕМА РЕДАКЦИОННЫХ АНИМАЦИЙ (SCROLL REVEAL, HEADER, PARALLAX) ----------
+    function initEditorialMotion() {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.getElementById('site-header');
+
+      // Плавное изменение шапки при скролле
+      const updateHeaderScroll = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      };
+      updateHeaderScroll();
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+      // Позиционирование скользящего индикатора активной категории меню
+      const syncActiveTabIndicator = () => {
+        const activeTab = document.querySelector('#menu-tablist .menu-tab[aria-selected="true"]');
+        positionTabIndicator(activeTab);
+      };
+      syncActiveTabIndicator();
+      window.addEventListener('resize', syncActiveTabIndicator, { passive: true });
+
+      // Однократное проявление секций и фотографий через IntersectionObserver
+      const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-media]');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const delay = parseInt(entry.target.getAttribute('data-delay') || '0', 10);
+            if (delay > 0) {
+              entry.target.style.transitionDelay = `${delay}ms`;
+            }
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+
+      // Деликатный параллакс (5–8px) для фотографии в блоке «О пекарне» только на десктопе
+      const aboutImg = document.getElementById('about-parallax-img');
+      if (aboutImg) {
+        let ticking = false;
+        const updateParallax = () => {
+          ticking = false;
+          if (window.innerWidth < 1024) {
+            aboutImg.style.transform = '';
+            return;
+          }
+          const wrap = aboutImg.parentElement;
+          if (!wrap || !wrap.classList.contains('is-visible')) return;
+          const rect = wrap.getBoundingClientRect();
+          const viewportH = window.innerHeight;
+          if (rect.bottom < 0 || rect.top > viewportH) return;
+          const progress = (rect.top + rect.height / 2 - viewportH / 2) / viewportH;
+          const shift = Math.max(-7, Math.min(7, progress * 14));
+          aboutImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true }
+        );
+      }
+    }
+
+    function setDefaultFormDates() {
+      const today = new Date().toISOString().split('T')[0];
+      ['inline-date', 'modal-date'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.min = today;
+          if (!el.value) el.value = today;
+        }
+      });
+    }
+
+    // Инициализация страницы
+    document.addEventListener('DOMContentLoaded', () => {
+      updateDynamicHours();
+      switchMenuTab('coffee', true);
+      renderGallery();
+      renderFaq();
+      setDefaultFormDates();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      showCookieBanner(false);
+      initEditorialMotion();
+    });
+  </script>
+</body>
+</html>
