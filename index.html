@@ -229,6 +229,22 @@
       transform: scale(0.98);
     }
 
+    /* 8. Плавающая мини-корзина предзаказа */
+    .mini-cart-bar {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      pointer-events: none;
+      transition:
+        opacity 240ms ease,
+        transform 280ms var(--ease-editorial);
+    }
+
+    .mini-cart-bar.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
     /* Учет системной настройки уменьшения движения */
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -391,7 +407,7 @@
       </div>
     </section>
 
-    <!-- ==================== БЛОК «МЕНЮ» С ФОТОГРАФИЯМИ ==================== -->
+    <!-- ==================== БЛОК «МЕНЮ» С ФОТОГРАФИЯМИ И МИНИ-КОРЗИНОЙ ==================== -->
     <section id="menu" class="py-16 sm:py-24 bg-sand/60 border-y border-sandDark/60">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
@@ -648,7 +664,7 @@
                   Бронь столика или предзаказ
                 </h3>
                 <p class="text-sm text-muted mb-5">
-                  Выберите сценарий — мы подготовим столик или отложим свежую буханку хлеба к вашему визиту.
+                  Выберите сценарий — мы подготовим столик или отложим свежую выпечку к вашему визиту.
                 </p>
 
                 <!-- Переключатель сценария в встроенной форме -->
@@ -745,31 +761,37 @@
                   </div>
 
                   <!-- Поля для предзаказа хлеба -->
-                  <div id="inline-preorder-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="sm:col-span-2">
-                      <label for="inline-bread" class="block text-xs font-medium text-charcoal mb-1.5">Что отложить</label>
-                      <select
-                        id="inline-bread"
-                        name="bread"
-                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
-                      >
-                        <option value="Хлеб Тартин (750 г)">Хлеб Тартин (750 г) — 360 ₽</option>
-                        <option value="Бородинский на закваске (500 г)">Бородинский (500 г) — 290 ₽</option>
-                        <option value="Набор из 4 круассанов">Набор из 4 круассанов — 840 ₽</option>
-                        <option value="Кардамоновые булки (3 шт.)">Кардамоновые булки (3 шт.) — 690 ₽</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="inline-qty" class="block text-xs font-medium text-charcoal mb-1.5">Кол-во</label>
-                      <input
-                        id="inline-qty"
-                        name="qty"
-                        type="number"
-                        min="1"
-                        max="10"
-                        value="1"
-                        class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
-                      />
+                  <div id="inline-preorder-fields" class="hidden space-y-3">
+                    <!-- Динамический список из мини-корзины -->
+                    <div id="inline-preorder-cart" class="hidden p-3.5 rounded-xl bg-sand/70 border border-sandDark/80 space-y-2.5"></div>
+
+                    <!-- Стандартный выбор позиции (если мини-корзина пуста) -->
+                    <div id="inline-preorder-default" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div class="sm:col-span-2">
+                        <label for="inline-bread" class="block text-xs font-medium text-charcoal mb-1.5">Что отложить</label>
+                        <select
+                          id="inline-bread"
+                          name="bread"
+                          class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                        >
+                          <option value="Хлеб Тартин (750 г)">Хлеб Тартин (750 г) — 360 ₽</option>
+                          <option value="Бородинский на закваске (500 г)">Бородинский (500 г) — 290 ₽</option>
+                          <option value="Набор из 4 круассанов">Набор из 4 круассанов — 840 ₽</option>
+                          <option value="Кардамоновые булки (3 шт.)">Кардамоновые булки (3 шт.) — 690 ₽</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="inline-qty" class="block text-xs font-medium text-charcoal mb-1.5">Кол-во</label>
+                        <input
+                          id="inline-qty"
+                          name="qty"
+                          type="number"
+                          min="1"
+                          max="10"
+                          value="1"
+                          class="w-full h-11 px-3.5 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -839,7 +861,7 @@
   </main>
 
   <!-- ==================== ПОДВАЛ (FOOTER) С РЕКВИЗИТАМИ ==================== -->
-  <footer class="bg-cream border-t border-sandDark/80 py-12 text-sm text-muted">
+  <footer class="bg-cream border-t border-sandDark/80 py-12 pb-24 text-sm text-muted">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
@@ -1004,30 +1026,36 @@
             </select>
           </div>
 
-          <div id="modal-preorder-fields" class="hidden grid grid-cols-3 gap-3">
-            <div class="col-span-2">
-              <label for="modal-bread" class="block text-xs font-medium text-charcoal mb-1">Выпечка</label>
-              <select
-                id="modal-bread"
-                name="bread"
-                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
-              >
-                <option value="Хлеб Тартин (750 г)">Хлеб Тартин — 360 ₽</option>
-                <option value="Бородинский (500 г)">Бородинский — 290 ₽</option>
-                <option value="Набор из 4 круассанов">4 круассана — 840 ₽</option>
-              </select>
-            </div>
-            <div>
-              <label for="modal-qty" class="block text-xs font-medium text-charcoal mb-1">Кол-во</label>
-              <input
-                id="modal-qty"
-                name="qty"
-                type="number"
-                min="1"
-                max="10"
-                value="1"
-                class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
-              />
+          <div id="modal-preorder-fields" class="hidden space-y-3">
+            <!-- Динамический список из мини-корзины -->
+            <div id="modal-preorder-cart" class="hidden p-3.5 rounded-xl bg-sand/70 border border-sandDark/80 space-y-2"></div>
+
+            <!-- Стандартный выбор позиции (если мини-корзина пуста) -->
+            <div id="modal-preorder-default" class="grid grid-cols-3 gap-3">
+              <div class="col-span-2">
+                <label for="modal-bread" class="block text-xs font-medium text-charcoal mb-1">Выпечка</label>
+                <select
+                  id="modal-bread"
+                  name="bread"
+                  class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                >
+                  <option value="Хлеб Тартин (750 г)">Хлеб Тартин — 360 ₽</option>
+                  <option value="Бородинский (500 г)">Бородинский — 290 ₽</option>
+                  <option value="Набор из 4 круассанов">4 круассана — 840 ₽</option>
+                </select>
+              </div>
+              <div>
+                <label for="modal-qty" class="block text-xs font-medium text-charcoal mb-1">Кол-во</label>
+                <input
+                  id="modal-qty"
+                  name="qty"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  class="w-full h-11 px-3 rounded-xl bg-sand/50 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta"
+                />
+              </div>
             </div>
           </div>
 
@@ -1091,66 +1119,102 @@
   <!-- ==================== МОДАЛЬНОЕ ОКНО ЮРИДИЧЕСКИХ ДОКУМЕНТОВ И КБЖУ ==================== -->
   <div
     id="legal-modal"
-    class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm"
+    class="modal-overlay hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-charcoal/55 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
     aria-labelledby="legal-modal-title"
     onclick="if (event.target === this) closeLegalModal()"
   >
-    <div class="modal-panel bg-cream rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-sandDark shadow-xl relative">
-      <div class="p-5 sm:px-8 border-b border-sandDark/70 flex items-center justify-between gap-4 shrink-0">
-        <h3 id="legal-modal-title" class="font-serif text-xl sm:text-2xl text-charcoal">Документ</h3>
+    <div class="modal-panel bg-cream rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-sandDark shadow-2xl">
+      <div class="p-5 sm:px-7 border-b border-sandDark/80 flex items-center justify-between gap-4 shrink-0">
+        <h3 id="legal-modal-title" class="font-serif text-xl text-charcoal">Документ</h3>
         <button
           type="button"
           id="legal-modal-close-btn"
           aria-label="Закрыть документ"
           onclick="closeLegalModal()"
-          class="p-2 rounded-full bg-sand text-muted hover:text-charcoal transition-colors cursor-pointer shrink-0"
+          class="btn-editorial p-2 rounded-full bg-sand text-muted hover:text-charcoal cursor-pointer shrink-0"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div id="legal-modal-body" class="p-6 sm:px-8 overflow-y-auto text-sm text-muted leading-relaxed space-y-4"></div>
-      <div class="p-4 sm:px-8 border-t border-sandDark/70 flex justify-end shrink-0">
+      <div id="legal-modal-body" class="p-5 sm:px-7 overflow-y-auto text-sm text-muted leading-relaxed space-y-4"></div>
+      <div class="p-4 sm:px-7 border-t border-sandDark/80 flex justify-end shrink-0">
         <button
           type="button"
           onclick="closeLegalModal()"
-          class="btn-editorial px-6 py-2.5 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta cursor-pointer"
+          class="btn-editorial px-5 py-2 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta cursor-pointer"
         >
-          Закрыть
+          Понятно
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== КОМПАКТНЫЙ БАННЕР COOKIE ==================== -->
+  <!-- ==================== КОМПАКТНЫЙ БАННЕР УВЕДОМЛЕНИЯ О COOKIE ==================== -->
   <div
     id="cookie-banner"
-    class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-40 sm:max-w-md bg-cream/96 backdrop-blur-md border border-sandDark rounded-2xl p-4 sm:p-5 shadow-lg"
+    class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-40 sm:max-w-md bg-cream/95 backdrop-blur-md border border-sandDark rounded-2xl p-4 shadow-xl"
     role="region"
-    aria-label="Уведомление об использовании файлов cookie"
+    aria-label="Уведомление о файлах cookie"
   >
-    <p class="text-xs text-muted leading-relaxed mb-3.5">
-      Мы используем технические файлы cookie для сохранения ваших настроек на сайте. Подробнее в
-      <button type="button" onclick="openLegalModal('privacy', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">Политике обработки ПДн</button>.
+    <p class="text-xs text-muted leading-relaxed mb-3">
+      Мы используем технические файлы cookie для запоминания ваших настроек на сайте. Подробнее — в
+      <button type="button" onclick="openLegalModal('privacy', this)" class="underline text-charcoal hover:text-terracotta cursor-pointer">Политике конфиденциальности</button>.
     </p>
     <div class="flex items-center justify-end gap-2">
       <button
         type="button"
         onclick="saveCookieChoice('essential')"
-        class="px-3.5 py-2 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-sandDark transition-colors cursor-pointer"
+        class="btn-editorial px-3.5 py-1.5 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-sandDark cursor-pointer"
       >
         Только необходимые
       </button>
       <button
         type="button"
         onclick="saveCookieChoice('all')"
-        class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta transition-colors cursor-pointer"
+        class="btn-editorial px-4 py-1.5 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta cursor-pointer"
       >
         Принять все
       </button>
+    </div>
+  </div>
+
+  <!-- ==================== ПЛАВАЮЩАЯ МИНИ-КОРЗИНА ПРЕДЗАКАЗА ==================== -->
+  <div
+    id="mini-cart-bar"
+    class="mini-cart-bar fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-30 sm:w-auto sm:min-w-[420px] max-w-xl"
+    role="region"
+    aria-label="Мини-корзина предзаказа"
+    aria-live="polite"
+  >
+    <div class="bg-charcoal text-cream rounded-2xl sm:rounded-full px-4 py-3 sm:px-5 sm:py-3 shadow-xl border border-cream/10 flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <p id="mini-cart-count" class="text-[11px] uppercase tracking-[0.14em] text-sandDark/80">Предзаказ</p>
+        <p id="mini-cart-total" class="text-sm sm:text-base font-medium text-cream truncate">0 ₽</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="clearCart()"
+          aria-label="Очистить предзаказ"
+          title="Очистить список"
+          class="btn-editorial p-2 rounded-full bg-cream/10 text-sandDark hover:bg-cream/20 hover:text-cream cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onclick="openBookingModal('preorder', this)"
+          class="btn-editorial px-4 sm:px-5 py-2.5 rounded-full bg-terracotta text-cream text-xs sm:text-sm font-medium hover:bg-terracottaHover cursor-pointer whitespace-nowrap"
+        >
+          Оформить предзаказ
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1168,172 +1232,367 @@
       menu: {
         coffee: [
           {
+            id: 'filter-coffee',
             name: 'Фильтр-кофе (батч-брю)',
             description: 'Зерно свежей обжарки, меняем лот каждые два дня · 250 / 350 мл',
             price: '210 / 260 ₽',
+            unitPrice: 210,
             image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'cappuccino',
             name: 'Капучино',
             description: 'Двойной эспрессо на Бразилии и шелковистая молочная пена · 250 мл',
             price: '250 ₽',
+            unitPrice: 250,
             image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'flat-white',
             name: 'Флэт уайт',
             description: 'Насыщенный кофейный вкус на двойном ристретто · 200 мл',
             price: '270 ₽',
+            unitPrice: 270,
             image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'v60',
             name: 'Воронка V60',
             description: 'Ручное заваривание: Эфиопия или Колумбия на выбор · 250 мл',
             price: '310 ₽',
+            unitPrice: 310,
             image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'cocoa',
             name: 'Какао на темном шоколаде',
             description: 'Бельгийский шоколад 70%, молоко и щепотка морской соли · 250 мл',
             price: '290 ₽',
+            unitPrice: 290,
             image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=300&q=75',
           },
         ],
         bakery: [
           {
+            id: 'croissant-classic',
             name: 'Классический круассан',
             description: 'Слоеное тесто на сливочном масле 82,5%, 36 часов ферментации',
             price: '220 ₽',
+            unitPrice: 220,
             image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'croissant-almond',
             name: 'Круассан с миндальным кремом',
             description: 'Пропитан цитрусовым сиропом, запечен с франжипаном и миндалем',
             price: '310 ₽',
+            unitPrice: 310,
             image: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'cardamom-bun',
             name: 'Кардамоновая булка',
             description: 'Сдобное тесто на закваске, свежемолотый зеленый кардамон и тростниковый сахар',
             price: '240 ₽',
+            unitPrice: 240,
             image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'tartine-bread',
             name: 'Хлеб Тартин (буханка 750 г)',
             description: 'Пшеничная мука высшего и цельнозернового помола, вода, морская соль, закваска',
             price: '360 ₽',
+            unitPrice: 360,
             image: 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'borodinsky-bread',
             name: 'Бородинский на ржаной закваске',
             description: 'С ферментированным солодом, кориандром и медом · 500 г',
             price: '290 ₽',
+            unitPrice: 290,
             image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=75',
           },
         ],
         breakfast: [
           {
+            id: 'scramble-salmon',
             name: 'Скрэмбл на бриоши со слабосоленым лососем',
             description: 'Поджаренный ломтик домашней бриоши, три фермерских яйца, крем-чиз и зеленый лук',
             price: '560 ₽',
+            unitPrice: 560,
             image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'avocado-toast',
             name: 'Тартин с авокадо и яйцом пашот',
             description: 'Хлеб на закваске, спелый авокадо, вяленые томаты и тыквенные семечки',
             price: '490 ₽',
+            unitPrice: 490,
             image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'syrniki',
             name: 'Сырники из фермерского творога',
             description: 'С минимальным добавлением муки, подаем со сметаной 25% и ягодным соусом',
             price: '420 ₽',
+            unitPrice: 420,
             image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=300&q=75',
           },
           {
+            id: 'oatmeal',
             name: 'Овсяная каша на топленом молоке',
             description: 'Долгой варки, с карамелизированным яблоком, грецким орехом и корицей',
             price: '340 ₽',
+            unitPrice: 340,
             image: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=300&q=75',
           },
         ],
       },
       gallery: [
         {
-          src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
-          caption: 'Утренний тартин из печи',
+          src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+          caption: 'Утренний выпек тартина на каменном поду',
         },
         {
-          src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
-          caption: 'Спешелти-эспрессо и фильтр',
+          src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+          caption: 'Фильтр-кофе и воронка V60 на свежем зерне',
         },
         {
-          src: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
-          caption: 'Слоеная выпечка на масле 82,5%',
+          src: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+          caption: 'Слоеные круассаны на фермерском сливочном масле',
         },
         {
-          src: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80',
-          caption: 'Светлый зал и дубовый стол',
+          src: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80',
+          caption: 'Спокойный зал с розетками и дневным светом',
         },
       ],
       faq: [
         {
-          q: 'Можно ли прийти с собакой?',
-          a: 'Да, мы dog-friendly. У входа всегда стоит миска со свежей водой, а бариста с радостью угостит питомца водой и подскажет самый удобный столик.',
+          q: 'Можно ли приходить с собакой?',
+          a: 'Да, мы dog-friendly пекарня. Всегда нальем свежей воды для питомца и найдем удобный столик с запасом места.',
         },
         {
           q: 'Есть ли Wi-Fi и розетки для работы с ноутбуком?',
-          a: 'Да, в зале работает быстрый Wi-Fi, а вдоль длинного дубового стола и у окна выведены розетки под каждым местом.',
+          a: 'Вдоль длинного дубового стола и у окна выведены розетки, скорость Wi-Fi — до 100 Мбит/с. В будни комфортно работать с утра и до вечера.',
         },
         {
-          q: 'Как заказать хлеб заранее, чтобы его не разобрали?',
-          a: 'Переключите форму ниже на вкладку «Предзаказ хлеба» или нажмите «Отложить хлеб» вверху страницы. Мы отложим свежую буханку к выбранному времени.',
+          q: 'Можно ли заранее отложить целый хлеб или набор круассанов?',
+          a: 'Конечно. Выберите нужные позиции прямо в меню кнопкой «Отложить» или воспользуйтесь формой предзаказа — мы подпишем пакет и сохраним выпечку до выбранного времени.',
         },
         {
-          q: 'Какие альтернативы коровьему молоку у вас есть?',
-          a: 'Готовим любой напиток на овсяном, кокосовом, миндальном или безлактозном молоке (+60 ₽ к стоимости напитка).',
+          q: 'На каком альтернативном молоке вы готовите кофе?',
+          a: 'Всегда в наличии овсяное, кокосовое, миндальное и безлактозное коровье молоко (+60 ₽ к базовой цене напитка).',
         },
       ],
     };
 
-    // ---------- 1. ДИНАМИЧЕСКИЙ ГРАФИК РАБОТЫ ПО ВРЕМЕНИ МОСКВЫ ----------
+    // ---------- 1. ДИНАМИЧЕСКИЙ ГРАФИК РАБОТЫ ПО МОСКОВСКОМУ ВРЕМЕНИ ----------
     function updateDynamicHours() {
+      const badgeEl = document.getElementById('hero-hours-badge');
+      const dotEl = document.getElementById('hero-status-dot');
+      if (!badgeEl || !dotEl) return;
+
       try {
         const now = new Date();
-        const formatter = new Intl.DateTimeFormat('en-US', {
+        const parts = new Intl.DateTimeFormat('en-US', {
           timeZone: SITE_CONFIG.timeZone,
           weekday: 'short',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
-        });
-        const parts = formatter.formatToParts(now);
-        const weekday = parts.find((p) => p.type === 'weekday')?.value || 'Mon';
-        const hour = parseInt(parts.find((p) => p.type === 'hour')?.value || '10', 10);
-        const minute = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
+        }).formatToParts(now);
+
+        const getPart = (type) => (parts.find((p) => p.type === type) || {}).value;
+        const weekday = getPart('weekday');
+        const hour = parseInt(getPart('hour'), 10);
+        const minute = parseInt(getPart('minute'), 10);
+        const nowMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
 
         const isWeekend = weekday === 'Sat' || weekday === 'Sun';
-        const todaySchedule = isWeekend ? SITE_CONFIG.schedule.weekend : SITE_CONFIG.schedule.weekday;
-        const nowMinutes = (hour % 24) * 60 + minute;
-        const isOpen = nowMinutes >= todaySchedule.openMin && nowMinutes < todaySchedule.closeMin;
-
-        const badge = document.getElementById('hero-hours-badge');
-        const dot = document.getElementById('hero-status-dot');
+        const sched = isWeekend ? SITE_CONFIG.schedule.weekend : SITE_CONFIG.schedule.weekday;
+        const isOpen = nowMinutes >= sched.openMin && nowMinutes < sched.closeMin;
 
         if (isOpen) {
-          badge.textContent = `Открыты сегодня с ${todaySchedule.open} до ${todaySchedule.close} (МСК)`;
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-600 shrink-0';
+          badgeEl.textContent = `Сейчас открыты · Сегодня с ${sched.open} до ${sched.close} (МСК)`;
+          dotEl.className = 'w-2 h-2 rounded-full bg-emerald-600 shrink-0';
         } else {
-          badge.textContent = `Сейчас закрыты · График сегодня: ${todaySchedule.open}–${todaySchedule.close} (МСК)`;
-          dot.className = 'w-2 h-2 rounded-full bg-terracotta shrink-0';
+          badgeEl.textContent = `Сейчас закрыты · График сегодня: ${sched.open} – ${sched.close} (МСК)`;
+          dotEl.className = 'w-2 h-2 rounded-full bg-terracotta shrink-0';
         }
       } catch (e) {
-        document.getElementById('hero-hours-badge').textContent = 'Будни 07:30–21:00 · Выходные 08:30–22:00';
+        badgeEl.textContent = 'Будни 07:30–21:00 · Выходные 08:30–22:00 (МСК)';
       }
     }
 
-    // ---------- 2. МЕНЮ С ФОТОГРАФИЯМИ, МИКРОАНИМАЦИЯМИ И СКОЛЬЗЯЩИМ ИНДИКАТОРОМ ----------
+    // ---------- 2. МЕНЮ С ФОТОГРАФИЯМИ, МИНИ-КОРЗИНОЙ И СКОЛЬЗЯЩИМ ИНДИКАТОРОМ ----------
     let activeMenuCategory = 'coffee';
     let menuSwitchTimer = null;
+    const preorderCart = new Map();
+
+    function findMenuItemById(id) {
+      for (const category of Object.values(SITE_CONFIG.menu)) {
+        const found = category.find((item) => item.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function formatRub(amount) {
+      return `${amount.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function pluralizeItems(count) {
+      const mod10 = count % 10;
+      const mod100 = count % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${count} позиция`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} позиции`;
+      return `${count} позиций`;
+    }
+
+    function getCartControlHtml(itemId) {
+      const entry = preorderCart.get(itemId);
+      if (!entry || entry.qty <= 0) {
+        return `
+          <button
+            type="button"
+            onclick="addToCart('${itemId}')"
+            class="btn-editorial px-3.5 py-1.5 rounded-full bg-sand text-charcoal text-xs font-medium hover:bg-charcoal hover:text-cream cursor-pointer whitespace-nowrap"
+          >
+            Отложить
+          </button>
+        `;
+      }
+
+      return `
+        <div class="inline-flex items-center gap-1 rounded-full bg-charcoal text-cream p-1">
+          <button
+            type="button"
+            aria-label="Уменьшить количество"
+            onclick="updateCartQty('${itemId}', -1)"
+            class="w-6 h-6 rounded-full hover:bg-cream/15 flex items-center justify-center text-sm leading-none cursor-pointer"
+          >−</button>
+          <span class="min-w-[1.5rem] text-center text-xs font-medium">${entry.qty}</span>
+          <button
+            type="button"
+            aria-label="Увеличить количество"
+            onclick="updateCartQty('${itemId}', 1)"
+            class="w-6 h-6 rounded-full hover:bg-cream/15 flex items-center justify-center text-sm leading-none cursor-pointer"
+          >+</button>
+        </div>
+      `;
+    }
+
+    function addToCart(itemId) {
+      const item = findMenuItemById(itemId);
+      if (!item) return;
+      const current = preorderCart.get(itemId);
+      preorderCart.set(itemId, { item, qty: current ? Math.min(current.qty + 1, 20) : 1 });
+      syncCartUI(itemId);
+    }
+
+    function updateCartQty(itemId, delta) {
+      const current = preorderCart.get(itemId);
+      if (!current) return;
+      const nextQty = current.qty + delta;
+      if (nextQty <= 0) {
+        preorderCart.delete(itemId);
+      } else {
+        preorderCart.set(itemId, { item: current.item, qty: Math.min(nextQty, 20) });
+      }
+      syncCartUI(itemId);
+    }
+
+    function clearCart() {
+      preorderCart.clear();
+      syncCartUI();
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalSum = 0;
+      const entries = [];
+      preorderCart.forEach((entry) => {
+        totalQty += entry.qty;
+        totalSum += entry.item.unitPrice * entry.qty;
+        entries.push(entry);
+      });
+      return { totalQty, totalSum, entries };
+    }
+
+    function renderPreorderCartBox(source, summary) {
+      const cartBox = document.getElementById(`${source}-preorder-cart`);
+      const defaultBox = document.getElementById(`${source}-preorder-default`);
+      if (!cartBox || !defaultBox) return;
+
+      if (summary.totalQty === 0) {
+        cartBox.classList.add('hidden');
+        defaultBox.classList.remove('hidden');
+        return;
+      }
+
+      defaultBox.classList.add('hidden');
+      cartBox.classList.remove('hidden');
+
+      const listHtml = summary.entries
+        .map(
+          ({ item, qty }) => `
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <span class="text-charcoal truncate">${item.name}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-muted">${qty} × ${formatRub(item.unitPrice)}</span>
+              <button
+                type="button"
+                aria-label="Убрать позицию"
+                onclick="updateCartQty('${item.id}', -${qty})"
+                class="text-muted hover:text-terracotta cursor-pointer px-1"
+              >×</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      cartBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-sandDark/70">
+          <span class="text-[11px] uppercase tracking-[0.14em] text-terracotta font-medium">Выбрано из меню</span>
+          <button type="button" onclick="clearCart()" class="text-[11px] text-muted underline hover:text-charcoal cursor-pointer">Очистить</button>
+        </div>
+        <div class="space-y-1.5">${listHtml}</div>
+        <div class="pt-2 border-t border-sandDark/70 flex items-center justify-between text-xs font-medium text-charcoal">
+          <span>Итого к оплате на месте</span>
+          <span>${formatRub(summary.totalSum)}</span>
+        </div>
+      `;
+    }
+
+    function syncCartUI(updatedItemId = null) {
+      const summary = getCartSummary();
+
+      if (updatedItemId) {
+        const slot = document.querySelector(`[data-cart-control="${updatedItemId}"]`);
+        if (slot) slot.innerHTML = getCartControlHtml(updatedItemId);
+      } else {
+        document.querySelectorAll('[data-cart-control]').forEach((slot) => {
+          slot.innerHTML = getCartControlHtml(slot.getAttribute('data-cart-control'));
+        });
+      }
+
+      const bar = document.getElementById('mini-cart-bar');
+      const countEl = document.getElementById('mini-cart-count');
+      const totalEl = document.getElementById('mini-cart-total');
+
+      if (summary.totalQty > 0) {
+        countEl.textContent = `В предзаказе · ${pluralizeItems(summary.totalQty)}`;
+        totalEl.textContent = formatRub(summary.totalSum);
+        bar.classList.add('is-visible');
+      } else {
+        bar.classList.remove('is-visible');
+      }
+
+      renderPreorderCartBox('inline', summary);
+      renderPreorderCartBox('modal', summary);
+    }
 
     function renderMenu(category) {
       const container = document.getElementById('menu-items-container');
@@ -1352,13 +1611,18 @@
                 class="menu-card-img w-full h-full object-cover"
               />
             </div>
-            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6">
+            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6">
               <div class="space-y-1">
                 <h3 class="font-medium text-base text-charcoal leading-snug">${item.name}</h3>
                 <p class="text-sm text-muted leading-relaxed">${item.description}</p>
               </div>
-              <div class="text-base font-medium text-charcoal whitespace-nowrap sm:text-right pt-0.5 sm:pt-0">
-                ${item.price}
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-1 sm:pt-0 shrink-0">
+                <div class="text-base font-medium text-charcoal whitespace-nowrap">
+                  ${item.price}
+                </div>
+                <div data-cart-control="${item.id}">
+                  ${getCartControlHtml(item.id)}
+                </div>
               </div>
             </div>
           </div>
@@ -1624,7 +1888,7 @@
       });
     }
 
-    // Поочередное закрытие модальных окон по Escape: сначала верхнее окно документа, затем окно брони
+    // Поочередное закрытие модальных окон по Escape
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const legalModal = document.getElementById('legal-modal');
@@ -1721,15 +1985,23 @@
         return;
       }
       if (!consent) {
-        errorBox.textContent = 'Отметьте согласие на обработку персональных данных.';
+        errorBox.textContent = 'Для отправки заявки отметьте согласие на обработку персональных данных.';
         errorBox.classList.remove('hidden');
         return;
       }
 
-      const details =
-        mode === 'table'
-          ? `столик (${form.elements['guests'].value}) на ${date} в ${time}`
-          : `предзаказ «${form.elements['bread'].value}» × ${form.elements['qty'].value} шт. на ${date} к ${time}`;
+      const cartSummary = getCartSummary();
+      let details = '';
+
+      if (mode === 'table') {
+        details = `столик (${form.elements['guests'].value}) на ${date} в ${time}`;
+      } else if (cartSummary.totalQty > 0) {
+        const itemsText = cartSummary.entries.map(({ item, qty }) => `${item.name} × ${qty}`).join(', ');
+        details = `предзаказ (${itemsText}) на сумму ${formatRub(cartSummary.totalSum)} на ${date} к ${time}`;
+        clearCart();
+      } else {
+        details = `предзаказ «${form.elements['bread'].value}» × ${form.elements['qty'].value} шт. на ${date} к ${time}`;
+      }
 
       statusText.textContent = `Имитация отправки для ${name}: ${details}. На реальном сайте заказчика заявка сразу уходит в Telegram-бот или CRM пекарни.`;
       wrapper.classList.add('hidden');
@@ -1744,7 +2016,6 @@
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const header = document.getElementById('site-header');
 
-      // Плавное изменение шапки при скролле
       const updateHeaderScroll = () => {
         if (!header) return;
         header.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -1752,7 +2023,6 @@
       updateHeaderScroll();
       window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
-      // Позиционирование скользящего индикатора активной категории меню
       const syncActiveTabIndicator = () => {
         const activeTab = document.querySelector('#menu-tablist .menu-tab[aria-selected="true"]');
         positionTabIndicator(activeTab);
@@ -1760,7 +2030,6 @@
       syncActiveTabIndicator();
       window.addEventListener('resize', syncActiveTabIndicator, { passive: true });
 
-      // Однократное проявление секций и фотографий через IntersectionObserver
       const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-media]');
       if (reducedMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -1784,7 +2053,6 @@
 
       revealEls.forEach((el) => observer.observe(el));
 
-      // Деликатный параллакс (5–8px) для фотографии в блоке «О пекарне» только на десктопе
       const aboutImg = document.getElementById('about-parallax-img');
       if (aboutImg) {
         let ticking = false;
